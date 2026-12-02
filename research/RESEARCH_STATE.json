@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-10-22",
+  "updated_on": "2026-12-02",
   "purpose": "Canonical session entry point. Referenced historical records remain authoritative and are retained in their original versions.",
   "initialization_note": "Reconstructed from existing repository evidence after bounded defect discovery. This is not retrospective preregistration and makes no claim that a new scientific protocol was frozen before exploratory checks.",
   "session_rule": "Read this state and the applicable historical truth/protocol before work. Update actual decisions, evidence, failures and open gates before finishing. Append history; never erase adverse results.",
@@ -161,6 +161,58 @@
       "id": "completion_20261015",
       "status": "LOCAL_IMPLEMENTATION_VERIFIED_HOSTED_PENDING_APPROVAL",
       "report": "/Users/ryan/.codex/worktrees/neurocad-completion/NeuroCAD/docs/ITERATION_COMPLETION_20261015.md"
+    },
+    {
+      "id": "security_pins_and_retention_20261202",
+      "date": "2026-12-02",
+      "status": "SECURITY_FIX_MERGED_RETENTION_INTEGRATION_PENDING",
+      "scope": "Bounded dependency-security maintenance and routine distribution-artifact retention; no application or scientific endpoint change.",
+      "decision": "Adopt reviewed security PR #119, then update existing retention PR #118 on that main commit while preserving its original history.",
+      "security_adoption": {
+        "pull_request": "https://github.com/THE-BU1LD/NeuroCAD/pull/119",
+        "reviewed_head": "c521ca3d427dee59bf93e07e949b3ec5aeb8ca4c",
+        "merged_at": "2026-12-02T11:16:47Z",
+        "merge_commit": "3f16f0db58ac8c7c59b98e983cb90ea37c04ae12",
+        "changed_pins": {
+          "filelock": "3.32.5 -> 4.2.1",
+          "msgpack": "1.2.2 -> 1.2.3",
+          "setuptools": "83.0.0 -> 84.1.0"
+        },
+        "observed_exact_head_checks": {
+          "date": "2026-11-23",
+          "success": 15,
+          "total": 15
+        },
+        "observed_job": "https://github.com/THE-BU1LD/NeuroCAD/actions/runs/45098027599/job/137442131409",
+        "observed_result": "Existing dependency consistency and security audit passed; package build, fresh installed-package tests and neurocad-dist upload succeeded. These are inspected hosted receipts, not tests re-executed on December 2."
+      },
+      "preserved_failure": {
+        "pull_request": "https://github.com/THE-BU1LD/NeuroCAD/pull/118",
+        "head": "e1c858e7beb2ad6f94bee067b9c70fad9ed25aef",
+        "job": "https://github.com/THE-BU1LD/NeuroCAD/actions/runs/45096524636/job/137437426082",
+        "result": "On November 23, the inherited lock audit reported 14 vulnerabilities in three packages and exited before the distribution upload. The prior retention setting was therefore not validated by a successful upload."
+      },
+      "retention_integration": {
+        "pull_request": "https://github.com/THE-BU1LD/NeuroCAD/pull/118",
+        "branch": "codex/neurocad-dist-retention-20261123",
+        "first_parent": "e1c858e7beb2ad6f94bee067b9c70fad9ed25aef",
+        "additional_parent": "3f16f0db58ac8c7c59b98e983cb90ea37c04ae12",
+        "setting": "retention-days: 14 only for the ordinary CI neurocad-dist upload",
+        "local_validation": "Workflow bytes equal repaired main plus the existing single added retention line; previous canonical-state fields remain unchanged except updated_on, with this follow-up appended.",
+        "hosted_gate": "PENDING for the resulting integration head. Read the current #118 checks and verify a successful distribution upload before merge.",
+        "merged": false
+      },
+      "limitations": [
+        "The audit result applies to the CPython 3.12 research lock on its recorded run date; no fresh advisory audit is claimed.",
+        "The separate development uv.lock is unchanged and still needs a separately compatible Python 3.10 maintenance decision.",
+        "Engineering tests do not establish independent language generalization, calibrated physical validity or intended-user benefit."
+      ],
+      "scientific_checkpoint_advanced": false,
+      "new_scientific_runs": 0,
+      "protected_outcome_accesses": 0,
+      "release_changed": false,
+      "historical_dispositions_preserved": true,
+      "next_action": "Review exact integration-head CI and its distribution upload for PR #118; retain any new failure and merge only after the maintained checks pass. Preserve all scientific and external-validation gates."
     }
   ],
   "engineering_sessions": [
