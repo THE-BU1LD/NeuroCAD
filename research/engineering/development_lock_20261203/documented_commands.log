@@ -1,0 +1,66 @@
+$ uv sync --locked --extra dev --extra security
+Using CPython 3.12.16 interpreter at: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3
+Creating virtual environment at: /workspace/scratch/dcef20cc3bc5/research_repairs/documented_env
+Resolved 144 packages in 1ms
+   Building neurocad-research @ file:///workspace/scratch/dcef20cc3bc5/research_repairs/package_checkout/neurocad_research-0.5.0a6
+      Built neurocad-research @ file:///workspace/scratch/dcef20cc3bc5/research_repairs/package_checkout/neurocad_research-0.5.0a6
+Prepared 1 package in 839ms
+Installed 49 packages in 659ms
+ + attrs==26.1.0
+ + bandit==1.9.4
+ + boolean-py==5.0
+ + build==1.6.0
+ + cachecontrol==0.14.4
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.1
+ + cyclonedx-python-lib==11.12.0
+ + defusedxml==0.7.1
+ + filelock==4.3.2
+ + idna==3.19
+ + iniconfig==2.3.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + license-expression==30.4.4
+ + markdown-it-py==4.2.0
+ + mdurl==0.1.2
+ + msgpack==1.2.4
+ + mypy==1.18.2
+ + mypy-extensions==1.1.0
+ + neurocad-research==0.5.0a6 (from file:///workspace/scratch/dcef20cc3bc5/research_repairs/package_checkout/neurocad_research-0.5.0a6)
+ + numpy==2.5.3
+ + packageurl-python==0.17.6
+ + packaging==26.3
+ + pathspec==1.1.1
+ + pip==26.2.1
+ + pip-api==0.0.35
+ + pip-audit==2.10.1
+ + pip-requirements-parser==32.0.1
+ + platformdirs==4.11.8
+ + pluggy==1.6.0
+ + py-serializable==2.1.0
+ + pygments==2.21.0
+ + pyparsing==3.3.2
+ + pyproject-hooks==1.2.0
+ + pytest==9.1.1
+ + pyyaml==6.0.3
+ + referencing==0.37.0
+ + requests==2.34.2
+ + rich==15.0.0
+ + rpds-py==2026.6.3
+ + ruff==0.16.5
+ + sortedcontainers==2.4.0
+ + stevedore==5.9.1
+ + tomli==2.4.1
+ + tomli-w==1.2.0
+ + trimesh==5.1.0
+ + typing-extensions==4.16.0
+ + urllib3==2.8.0
+
+$ uv run --locked --extra dev --extra security python -m pip check
+No broken requirements found.
+
+$ uv run --locked --extra dev --extra security python -m pip_audit
+No known vulnerabilities found
+Name              Skip Reason
+----------------- ----------------------------------------------------------------------------------
+neurocad-research Dependency not found on PyPI and could not be audited: neurocad-research (0.5.0a6)

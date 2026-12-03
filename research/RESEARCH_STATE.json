@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_on": "2026-12-02",
+  "updated_on": "2026-12-03",
   "purpose": "Canonical session entry point. Referenced historical records remain authoritative and are retained in their original versions.",
   "initialization_note": "Reconstructed from existing repository evidence after bounded defect discovery. This is not retrospective preregistration and makes no claim that a new scientific protocol was frozen before exploratory checks.",
   "session_rule": "Read this state and the applicable historical truth/protocol before work. Update actual decisions, evidence, failures and open gates before finishing. Append history; never erase adverse results.",
@@ -213,6 +213,76 @@
       "release_changed": false,
       "historical_dispositions_preserved": true,
       "next_action": "Review exact integration-head CI and its distribution upload for PR #118; retain any new failure and merge only after the maintained checks pass. Preserve all scientific and external-validation gates."
+    },
+    {
+      "id": "security_pins_and_retention_closeout_20261203",
+      "date": "2026-12-03",
+      "status": "SECURITY_AND_RETENTION_MERGED",
+      "scope": "Additive closeout of the December 2 maintenance integration; the preceding pending entry remains its historical snapshot.",
+      "security_pull_request": "https://github.com/THE-BU1LD/NeuroCAD/pull/119",
+      "retention_pull_request": "https://github.com/THE-BU1LD/NeuroCAD/pull/118",
+      "security_merge": "3f16f0db58ac8c7c59b98e983cb90ea37c04ae12",
+      "retention_merge": "1d1cc31be29af2a88ab17b47ee498c7c0477dfe3",
+      "integration_head": "37c972135fdc573cf54336f7cb57483c43fc97a0",
+      "observed_checks": {
+        "total": 15,
+        "success": 14,
+        "neutral": 1,
+        "failed": 0
+      },
+      "workflow_runs": [
+        46869942112,
+        46869942130,
+        46869942134
+      ],
+      "artifact": {
+        "id": 15596669609,
+        "name": "neurocad-dist",
+        "created_at": "2026-12-02T11:23:37Z",
+        "expires_at": "2026-12-16T11:23:36Z",
+        "digest": "sha256:aca0e125f109c4e4cd3c79664e4f7e7403d535dd81ff1d4cbebb66d6db4e9d58",
+        "download_sha256_verified": true,
+        "source_files_matched_to_main": 483
+      },
+      "verification": "Read live PR merge records, integration-head checks, three successful workflows and artifact metadata. Downloaded archive size/SHA-256 matched; 483 sdist source files match base main Git blobs. No old hosted test was rerun for this closeout.",
+      "scientific_checkpoint_advanced": false,
+      "new_scientific_runs": 0,
+      "protected_outcome_accesses": 0,
+      "next_action": "The inherited security/retention integration is closed. Preserve external scientific gates and consult the separate development-lock maintenance candidate below."
+    },
+    {
+      "id": "development_lock_20261203",
+      "date": "2026-12-03",
+      "status": "LOCAL_DEPENDENCY_AND_INSTALLED_PACKAGE_CHECKS_PASS_REVIEW_PENDING",
+      "base_commit": "1d1cc31be29af2a88ab17b47ee498c7c0477dfe3",
+      "branch": "codex/neurocad-development-lock-20261203",
+      "record": "research/engineering/development_lock_20261203/README.md",
+      "verification": "research/engineering/development_lock_20261203/VERIFICATION.json",
+      "scope": "Repair universal development dependency resolution without changing public requirements, Python >=3.10 support, application source, research lock or scientific evidence.",
+      "decision": "Declare the pinned exact-build123d and exact-cadquery extras mutually exclusive in uv, regenerate the complete lock using uv, and upgrade the four transitive packages implicated in current development-tool advisories.",
+      "observed_results": [
+        "Universal lock resolves 144 entries and passes offline freshness validation.",
+        "Core, build123d+Gmsh and CadQuery install plans resolve separately; selecting both exact engines is rejected before installation.",
+        "Fresh Python 3.12.16 development/security environment installs 48 third-party packages; pip check and final pip-audit pass.",
+        "The documented explicit-extra sync/run sequence passes in a second fresh environment.",
+        "Authenticated package sources with candidate metadata build and install; six installed backend-discovery fixtures and the documented plate IR/evaluation smoke pass."
+      ],
+      "failures_preserved": [
+        "Original universal resolution fails because the two optional CAD engines require incompatible kernel proxies.",
+        "The first dependency audit reports five records in certifi and urllib3; those records and subsequent targeted repair remain in the receipt.",
+        "The first verification driver expected the wrong rejection exit code; the original mismatch is recorded."
+      ],
+      "remaining": [
+        "Python 3.10 optional security tooling resolves filelock 4.1.0 with published advisories; no full remediation is claimed for that environment.",
+        "Python 3.10 and native CAD environments were not executed locally.",
+        "Hosted candidate checks and human integration review remain separate; no merge or release is performed.",
+        "Independent human, physical, reproduction and intended-user evidence gates remain open."
+      ],
+      "scientific_checkpoint_advanced": false,
+      "new_scientific_runs": 0,
+      "protected_outcome_accesses": 0,
+      "release_changed": false,
+      "next_action": "Review the isolated dependency-maintenance draft and its original/final receipts. Require any applicable exact-candidate integration checks before merge; use Python 3.11+ for the audited security-tool environment while preserving core Python 3.10 support."
     }
   ],
   "engineering_sessions": [
