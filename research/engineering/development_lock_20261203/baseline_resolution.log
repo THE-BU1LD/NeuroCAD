@@ -1,0 +1,9 @@
+Using CPython 3.12.16 interpreter at: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3
+error: No solution found when resolving dependencies for split (markers: python_full_version >= '3.12')
+  cause: Because ocpsvg>=0.7.0 depends on cadquery-ocp-proxy>=8.0 and cadquery-ocp==7.9.3.1 depends on cadquery-ocp-proxy==7.9.3.1, we can conclude that cadquery-ocp==7.9.3.1 and ocpsvg>=0.7.0 are incompatible. (1)
+
+         Because ocpsvg>=0.7.0 depends on cadquery-ocp-proxy>=8.0 and cadquery-ocp==7.9.3.1.1 depends on cadquery-ocp-proxy==7.9.3.1.1, we can conclude that cadquery-ocp==7.9.3.1.1 and ocpsvg>=0.7.0 are incompatible.
+         And because we know from (1) that cadquery-ocp==7.9.3.1 and ocpsvg>=0.7.0 are incompatible, we can conclude that cadquery-ocp>=7.9.3.1,<=7.9.3.1.1 and ocpsvg>=0.7.0 are incompatible.
+         And because cadquery>=2.8.0 depends on cadquery-ocp>=7.9.3.1,<8.0 and build123d>=0.13.0 depends on ocpsvg>=0.7, we can conclude that build123d>=0.13.0 and cadquery>=2.8.0 are incompatible.
+         And because neurocad-research[exact-cadquery] depends on cadquery{python_full_version >= '3.11'}==2.8.0 and neurocad-research[exact-build123d] depends on build123d{python_full_version >= '3.11' and python_full_version < '3.15'}==0.13.0, we can conclude that neurocad-research[exact-build123d] and neurocad-research[exact-cadquery] are incompatible.
+         And because your project requires neurocad-research[exact-build123d] and neurocad-research[exact-cadquery], we can conclude that your project's requirements are unsatisfiable.

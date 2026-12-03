@@ -47,6 +47,37 @@ python -m bandit -q -r core research/vericodegen neurocad_cli.py text_to_cad.py 
 Do not copy the resulting test count into a truth ledger. Test inventory changes
 with the source; the command exit status and CI receipt are the evidence.
 
+### Locked development environments
+
+The generated `uv.lock` includes the declared optional dependencies. Install the
+development and security tools with Python 3.11 or newer (Python 3.12 was checked
+for the December 3 maintenance candidate):
+
+```bash
+uv sync --locked --extra dev --extra security
+uv run --locked --extra dev --extra security python -m pip check
+uv run --locked --extra dev --extra security python -m pip_audit
+```
+
+The pinned `exact-build123d` and `exact-cadquery` extras require incompatible
+OpenCascade distributions. Choose one engine per environment; the `mesh-gmsh`
+extra can accompany either. `tool.uv.conflicts` makes these alternatives explicit
+so locking the project succeeds and selecting both fails before installation:
+
+```bash
+uv sync --locked --extra dev --extra exact-build123d --extra mesh-gmsh
+# In a separate environment, select CadQuery instead:
+uv sync --locked --extra dev --extra exact-cadquery
+```
+
+The core package still supports Python 3.10. Its optional security-tool dependency
+branch currently resolves filelock 4.1.0, which has published advisories; the fixed
+4.2.1 release requires Python 3.11 or newer. A successful lock resolution does not
+clear that Python 3.10 security limitation. The separately audited
+`requirements-research.lock` remains unchanged. See the
+[December 3 maintenance receipt](research/engineering/development_lock_20261203/README.md)
+for the observed environment, original failures and validation limits.
+
 ## Fresh controlled-suite reproduction
 
 Install native OpenSCAD, CPython 3.12.14, and (on headless Linux) Xvfb, then run:
