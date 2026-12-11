@@ -1,5 +1,7 @@
 # NeuroCAD
 
+[Computational overview and recorded source provenance](COMPUTATIONAL_GUIDE.md)
+
 NeuroCAD combines a persistent conversational concept planner with a strict
 prompt-to-parametric-program compiler. Natural-language project revisions may be
 planned by a local built-in planner, Ollama, or an OpenAI-compatible model. Every
