@@ -347,8 +347,7 @@ wheels = [
 
 [package.optional-dependencies]
 filecache = [
-    { name = "filelock", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "filelock", version = "4.3.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "filelock" },
 ]
 
 [[package]]
@@ -1008,29 +1007,8 @@ wheels = [
 
 [[package]]
 name = "filelock"
-version = "4.1.0"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version < '3.11'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/4c/58/6fd434bec86eff7c38a3168454cb132b762b2bea9b3ac094101a2f7bc32a/filelock-4.1.0.tar.gz", hash = "sha256:ad7f724afef953e731b1cc39bcd3a09166d72ed7fcdf29e6e88b1c3235c6715d", size = 561277, upload-time = "2026-10-09T19:57:20.34Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ee/86/032133892a5de43b5a98200b01aadcad68cc255e274a762f08b8a76d2912/filelock-4.1.0-py3-none-any.whl", hash = "sha256:2ce9818e3e2d8f284c1a964414447ef148d42a5fd5e2a477a7118e574b293ec1", size = 133003, upload-time = "2026-10-09T19:57:18.716Z" },
-]
-
-[[package]]
-name = "filelock"
 version = "4.3.2"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.15' and extra == 'extra-17-neurocad-research-exact-build123d' and extra != 'extra-17-neurocad-research-exact-cadquery'",
-    "python_full_version >= '3.12' and extra != 'extra-17-neurocad-research-exact-build123d' and extra == 'extra-17-neurocad-research-exact-cadquery'",
-    "python_full_version >= '3.12' and python_full_version < '3.15' and extra == 'extra-17-neurocad-research-exact-build123d' and extra != 'extra-17-neurocad-research-exact-cadquery'",
-    "python_full_version >= '3.12' and extra != 'extra-17-neurocad-research-exact-build123d' and extra != 'extra-17-neurocad-research-exact-cadquery'",
-    "python_full_version == '3.11.*' and extra != 'extra-17-neurocad-research-exact-build123d' and extra == 'extra-17-neurocad-research-exact-cadquery'",
-    "python_full_version == '3.11.*' and extra == 'extra-17-neurocad-research-exact-build123d' and extra != 'extra-17-neurocad-research-exact-cadquery'",
-    "python_full_version == '3.11.*' and extra != 'extra-17-neurocad-research-exact-build123d' and extra != 'extra-17-neurocad-research-exact-cadquery'",
-]
 sdist = { url = "https://files.pythonhosted.org/packages/b2/de/99f4266dc2b97503fe35af46d4bf54ea4d434bc322992103145c9de7da95/filelock-4.3.2.tar.gz", hash = "sha256:4f0a21c70447782453c06bb20a9863ee385ead1abaef22049af79289496851b3", size = 744182, upload-time = "2026-11-27T22:58:32.45Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/d7/4f/6429bb372197194e65bb33885cd112c7008c2b9cf7496285874aa274e506/filelock-4.3.2-py3-none-any.whl", hash = "sha256:02a8801bc6b2a80921bf3d7895c63084d53bae2a3c86783adce5ae2b89a1825b", size = 244905, upload-time = "2026-11-27T22:58:31.01Z" },
@@ -2152,7 +2130,7 @@ mesh-gmsh = [
 ]
 security = [
     { name = "bandit" },
-    { name = "pip-audit" },
+    { name = "pip-audit", marker = "python_full_version >= '3.11'" },
 ]
 
 [package.metadata]
@@ -2165,7 +2143,7 @@ requires-dist = [
     { name = "jsonschema", specifier = ">=4.23,<5" },
     { name = "mypy", marker = "extra == 'dev'", specifier = "==1.18.2" },
     { name = "numpy", specifier = ">=1.26,<3" },
-    { name = "pip-audit", marker = "extra == 'security'", specifier = "==2.10.1" },
+    { name = "pip-audit", marker = "python_full_version >= '3.11' and extra == 'security'", specifier = "==2.10.1" },
     { name = "playwright", marker = "extra == 'browser'", specifier = "==1.62.0" },
     { name = "pytest", marker = "extra == 'dev'", specifier = "==9.1.1" },
     { name = "ruff", marker = "extra == 'dev'", specifier = "==0.16.5" },

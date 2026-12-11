@@ -70,13 +70,14 @@ uv sync --locked --extra dev --extra exact-build123d --extra mesh-gmsh
 uv sync --locked --extra dev --extra exact-cadquery
 ```
 
-The core package still supports Python 3.10. Its optional security-tool dependency
-branch currently resolves filelock 4.1.0, which has published advisories; the fixed
-4.2.1 release requires Python 3.11 or newer. A successful lock resolution does not
-clear that Python 3.10 security limitation. The separately audited
-`requirements-research.lock` remains unchanged. See the
-[December 3 maintenance receipt](research/engineering/development_lock_20261203/README.md)
-for the observed environment, original failures and validation limits.
+The core package still supports Python 3.10; the optional pip-audit tool now
+requires Python 3.11+ so the universal lock no longer selects the vulnerable
+Python 3.10-only filelock branch. Both the universal development lock and the
+CPython 3.12 research lock resolve filelock 4.3.2. The
+[December 11 dependency maintenance record](research/engineering/dependency_repair_20261211.md)
+documents the regeneration and local audits; consult exact-head hosted checks
+before adoption. The [December 3 maintenance receipt](research/engineering/development_lock_20261203/README.md)
+remains the original historical record.
 
 ## Fresh controlled-suite reproduction
 
