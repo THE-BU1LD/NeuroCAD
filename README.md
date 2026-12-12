@@ -20,6 +20,10 @@ The first prompt creates a user configuration and starts the local daemon. The e
 2. The [intermediate representation](core/ir.py) records the design parameters.
 3. The [geometry code](core/geometry.py) defines geometric primitives and their dimensions.
 
+### Inspect the design without running the daemon
+
+Open the [Primitive and Node definitions](core/ir.py#L67-L98). A primitive holds its kind and parameters. A node adds placement and a role. A composite node can refer to children by ID. For the plate example, this separates the size of a hole from where it appears in the design.
+
 ## Release and safety
 
 [Alpha v0.5.0a6](https://github.com/THE-BU1LD/NeuroCAD/releases/tag/v0.5.0a6) passed the anonymous-install gate. OpenSCAD is required for STL export; Python 3.11+ is required for security auditing.
