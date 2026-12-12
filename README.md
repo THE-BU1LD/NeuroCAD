@@ -4,7 +4,7 @@ NeuroCAD turns dimensioned text prompts into editable parametric CAD programs. I
 
 ## Try it
 
-From the repository root in a fresh Python 3.10+ environment, run
+The currently verified installation uses a source checkout. From the repository root in a fresh Python 3.10+ environment, run
 
 ```bash
 python -m pip install .
@@ -26,7 +26,7 @@ Open the [Primitive and Node definitions](core/ir.py#L67-L98). A primitive holds
 
 ## Release and safety
 
-[Alpha v0.5.0a6](https://github.com/THE-BU1LD/NeuroCAD/releases/tag/v0.5.0a6) passed the anonymous-install gate. OpenSCAD is required for STL export; Python 3.11+ is required for security auditing.
+[Alpha v0.5.0a6](https://github.com/THE-BU1LD/NeuroCAD/releases/tag/v0.5.0a6) passed the anonymous-install gate. OpenSCAD is required for STL export. Python 3.11+ is required for security auditing.
 
 The generated designs are not certified for fabrication.
 
